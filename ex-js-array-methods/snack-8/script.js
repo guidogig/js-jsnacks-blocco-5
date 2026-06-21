@@ -21,3 +21,8 @@ const students = [
 
 // Recupera la classe dello studente 'Marco Lanci'
 // Risultato: '3C'
+
+const studenteTrovato = students.find(element => element.name === 'Marco Lanci');
+
+if (studenteTrovato) console.log(`Classe di ${studenteTrovato.name}:`, studenteTrovato.class);
+  else console.log('Studente non trovato!');
