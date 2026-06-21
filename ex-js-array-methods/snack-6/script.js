@@ -13,20 +13,21 @@ const zucchine = [
 
 // A partire dall'array fornito, crea due array. Uno con le zucchine più lunghe di almeno 15cm. L'altro con le restanti.
 
-const zucchiLunghe = [];
-const zucchiCorte = [];
 
-const misuraZucchine = (zucchine, lunghe, corte) => {
-  zucchine.forEach((zucchina) =>{
-    if (zucchina.length >= 15) {
-      lunghe.push(zucchina);
-    } else {
-      corte.push(zucchina);
-    };
+const misuraZucchine = (listaZucchine) => {
+  const zucchiLunghe = [];
+  const zucchiCorte = [];
+  listaZucchine.forEach(zucchina => {
+    if (zucchina.length >= 15) zucchiLunghe.push(zucchina);
+      else zucchiCorte.push(zucchina);
   });
+  return {zucchiLunghe, zucchiCorte};
 };
 
-misuraZucchine(zucchine, zucchiLunghe, zucchiCorte);
+console.log('Risultato di misuraZucchine()', misuraZucchine(zucchine));
+
+const {zucchiLunghe, zucchiCorte} = misuraZucchine(zucchine);
 
 console.log('Lunghe: ', zucchiLunghe);
 console.log('Corte: ', zucchiCorte);
+
